@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghaith Files V2</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f4fb;color:#172033;font-family:Arial,sans-serif}
+header{background:white;padding:22px;border-radius:0 0 25px 25px}
+h1{margin:0 0 18px}
+.search{display:flex;gap:8px}
+input{min-width:0;flex:1;padding:15px;border:0;border-radius:15px;background:#edf1fa;font-size:16px}
+button{border:0;border-radius:14px;background:#1677ff;color:white;padding:14px;cursor:pointer}
+main{padding:18px;max-width:800px;margin:auto}
+h2{font-size:19px}
+.card{background:white;padding:12px;border-radius:18px;margin:13px 0;box-shadow:0 3px 12px #00000008}
+.card img{width:100%;border-radius:13px;display:block}
+.card h3{font-size:16px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions a{background:#1677ff;color:white;text-decoration:none;padding:11px;border-radius:12px;font-size:13px}
+.note{color:#777;font-size:13px;line-height:1.7}
+nav{position:fixed;bottom:0;background:white;width:100%;display:flex;justify-content:space-around;padding:17px}
+nav span{color:#1677ff}
+#status{color:#777;margin-top:18px}
+</style>
+</head>
+<body>
+<header>
+<h1>📁 Ghaith Files</h1>
+<div class="search">
+<input id="query" placeholder="ابحث عن فيديو في YouTube...">
+<button onclick="searchVideos()">بحث</button>
+</div>
+</header>
+
+<main>
+<h2>🎬 البحث عن الفيديوهات</h2>
+<p class="note">ابحث عن فيديوهات YouTube وافتح النتائج لمشاهدتها.</p>
+<div id="results"></div>
+<div id="status"></div>
+</main>
+
+<nav>
+<span>📁 الملفات</span>
+<span>🔍 البحث</span>
+<span>⭐ المفضلة</span>
+</nav>
+
+<script>
+function searchVideos(){
+ const q=document.getElementById('query').value.trim();
+ if(!q)return;
+
+ const results=document.getElementById('results');
+ const status=document.getElementById('status');
+
+ status.textContent='جاري فتح نتائج البحث...';
+ results.innerHTML=`
+ <div class="card">
+ <h3>نتائج البحث عن: ${escapeHTML(q)}</h3>
+ <p class="note">ستظهر نتائج الفيديوهات في YouTube.</p>
+ <div class="actions">
+ <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank">
+ عرض نتائج YouTube ↗
+ </a>
+ </div>
+ </div>`;
+ status.textContent='';
+}
+
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;',
+ '"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+document.getElementById('query').addEventListener('keydown',e=>{
+ if(e.key==='Enter')searchVideos();
+});
+</script>
+</body>
+</html>
